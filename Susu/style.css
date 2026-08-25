@@ -1,0 +1,600 @@
+/* ==========================================================================
+   SaveSmall Susu Micro-Savings System - Comprehensive Design System
+   Color Palette: Purple (#6C5CE7, #A29BFE), Peach (#FFBE76, #F8C291), 
+                  Yellow (#F9CA24, #FFE082), Green (#1DD1A1, #00B894)
+   Background: #FDF6F0
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+  --primary-purple: #6C5CE7;
+  --light-purple: #A29BFE;
+  --soft-purple: #F3F0FF;
+  
+  --peach-main: #FFBE76;
+  --peach-soft: #F8C291;
+  --peach-light: #FFF5EC;
+  
+  --yellow-main: #F9CA24;
+  --yellow-light: #FFE082;
+  --yellow-soft: #FFF9E6;
+  
+  --green-main: #1DD1A1;
+  --green-dark: #00B894;
+  --green-soft: #E6FAF5;
+  
+  --danger-red: #FF6B6B;
+  --danger-soft: #FFEAE A;
+
+  --bg-main: #f1e1e1;
+  --card-bg: #FFFFFF;
+  
+  --text-dark: #2D3436;
+  --text-muted: #636E72;
+  --text-light: #A0AEC0;
+  
+  --radius-card: 16px;
+  --radius-button: 14px;
+  --radius-pill: 999px;
+  
+  --shadow-soft: 0 10px 30px rgba(108, 92, 231, 0.08);
+  --shadow-hover: 0 15px 35px rgba(108, 92, 231, 0.15);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  line-height: 1.5;
+  font-size: 18px; /* Big readable base font for low-literacy users */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Layout Containers */
+.app-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+  flex: 1;
+}
+
+/* Top Navbar */
+.navbar {
+  background: var(--card-bg);
+  box-shadow: var(--shadow-card);
+  padding: 14px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid rgba(108, 92, 231, 0.1);
+}
+
+.nav-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--primary-purple);
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--primary-purple), var(--light-purple));
+  color: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-badge {
+  background: var(--soft-purple);
+  color: var(--primary-purple);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Buttons System */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border-radius: var(--radius-button);
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  min-height: 54px;
+  touch-action: manipulation;
+}
+
+/* Bouncing Button Keyframes Animation */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.btn-bounce,
+.btn-save,
+.btn-deposit,
+.btn-confirm {
+  animation: bounce 2s infinite ease-in-out;
+}
+
+.btn-bounce:hover,
+.btn-save:hover,
+.btn-deposit:hover,
+.btn-confirm:hover {
+  animation: none;
+  transform: translateY(-3px) scale(1.02);
+}
+
+.btn-purple {
+  background: linear-gradient(135deg, var(--primary-purple), #5B4BC4);
+  color: white;
+  box-shadow: 0 6px 20px rgba(108, 92, 231, 0.35);
+}
+
+.btn-purple:hover {
+  box-shadow: 0 10px 25px rgba(108, 92, 231, 0.45);
+}
+
+.btn-green {
+  background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+  color: white;
+  box-shadow: 0 6px 20px rgba(29, 209, 161, 0.35);
+}
+
+.btn-green:hover {
+  box-shadow: 0 10px 25px rgba(29, 209, 161, 0.45);
+}
+
+.btn-peach {
+  background: linear-gradient(135deg, var(--peach-main), var(--peach-soft));
+  color: var(--text-dark);
+  box-shadow: 0 6px 20px rgba(255, 190, 118, 0.4);
+}
+
+.btn-yellow {
+  background: linear-gradient(135deg, var(--yellow-main), var(--yellow-light));
+  color: var(--text-dark);
+  box-shadow: 0 6px 20px rgba(249, 202, 36, 0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary-purple);
+  color: var(--primary-purple);
+}
+
+.btn-outline:hover {
+  background: var(--soft-purple);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  min-height: 42px;
+}
+
+/* Card System */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 3px solid rgba(2, 1, 1, 0.8);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Big Balance Display Card */
+.balance-card {
+  background: linear-gradient(135deg, var(--primary-purple) 0%, #5B4BC4 100%);
+  color: white;
+  padding: 30px;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(108, 92, 231, 0.35);
+}
+
+.balance-card::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 180px;
+  height: 180px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.balance-label {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.9;
+  margin-bottom: 6px;
+}
+
+.balance-amount {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 18px;
+  color: var(--yellow-main);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.balance-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* 3D Flip Profile Card Effect */
+.flip-card-container {
+  perspective: 1000px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.flip-card {
+  width: 100%;
+  min-height: 280px;
+  position: relative;
+}
+
+.flip-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  width: 100%;
+  min-height: 280px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-card);
+  padding: 24px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.flip-card-front {
+  border-top: 6px solid var(--primary-purple);
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, #F9CA24 0%, #FFBE76 100%);
+  color: var(--text-dark);
+  border-top: 6px solid var(--green-dark);
+}
+
+.customer-avatar-lg {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--soft-purple);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin: 0 auto 12px auto;
+}
+
+/* Quick Amount Selection Buttons Grid */
+.quick-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.preset-btn {
+  background: var(--peach-light);
+  border: 2px solid var(--peach-soft);
+  color: var(--text-dark);
+  padding: 14px 10px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.preset-btn:hover,
+.preset-btn.active {
+  background: var(--primary-purple);
+  color: white;
+  border-color: var(--primary-purple);
+  transform: scale(1.05);
+}
+
+/* Stats Metric Cards Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  padding: 20px;
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 6px solid var(--primary-purple);
+}
+
+.stat-card.stat-peach { border-left-color: var(--peach-main); }
+.stat-card.stat-yellow { border-left-color: var(--yellow-main); }
+.stat-card.stat-green { border-left-color: var(--green-main); }
+
+.stat-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+/* Forms & Big Inputs */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-dark);
+}
+
+.form-control {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 1.15rem;
+  font-family: inherit;
+  border: 2px solid #E2E8F0;
+  border-radius: 14px;
+  background-color: #FAFAFA;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-purple);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.15);
+}
+
+.big-search-box {
+  padding: 20px 24px;
+  font-size: 1.3rem;
+  border-radius: 16px;
+  border: 3px solid var(--primary-purple);
+}
+
+/* Target Progress Bar */
+.progress-bar-bg {
+  width: 100%;
+  height: 16px;
+  background-color: #E2E8F0;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-main), var(--green-dark));
+  border-radius: 8px;
+  transition: width 0.6s ease;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+}
+
+.badge-deposit {
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+.badge-withdrawal {
+  background: #FFEAEA;
+  color: var(--danger-red);
+}
+
+.badge-locked {
+  background: #FFF9E6;
+  color: #D69E2E;
+  border: 1px solid var(--yellow-main);
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-box {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 28px;
+  width: 90%;
+  max-width: 480px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-box {
+  transform: translateY(0);
+}
+
+/* Transaction List Table / Cards */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.custom-table th,
+.custom-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #EDF2F7;
+}
+
+.custom-table th {
+  background-color: var(--soft-purple);
+  color: var(--primary-purple);
+  font-weight: 700;
+}
+
+/* Custom OTP Toast Box */
+.otp-demo-toast {
+  background: #2D3436;
+  color: #FFE082;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-family: monospace;
+  font-size: 1.1rem;
+  text-align: center;
+  margin-bottom: 16px;
+  border-left: 6px solid var(--yellow-main);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+
+/* Responsive Rules */
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+  .app-container {
+    padding: 12px;
+  }
+  .balance-amount {
+    font-size: 2.2rem;
+  }
+  .quick-preset-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
